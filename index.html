@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Frameworks</title>
+  <style>
+    *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background:#0f172a;
+  color:Red;
+  min-height:100vh;
+  padding:40px;
+}
+
+h1{
+  text-align:center;
+  font-size:42px;
+  margin-bottom:35px;
+  color:#38bdf8;
+  letter-spacing:1px;
+}
+
+#list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+
+.card{
+  background:#1e293b;
+  border:7px solid #3b82f6;
+  border-radius:18px;
+  padding:24px;
+  transition:0.25s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 24px rgba(0,0,0,0.25);
+}
+
+.card img{
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 16px auto;
+}
+
+.card h2{
+  text-align:center;
+  font-size:24px;
+  margin-bottom:10px;
+  color:#f8fafc;
+}
+
+.card p{
+  text-align:center;
+  color:#cbd5e1;
+  font-size:14px;
+  margin-bottom:18px;
+  line-height:1.5;
+}
+
+.badge{
+  display:inline-block;
+  background:#38bdf8;
+  color:#0f172b;
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:600;
+  margin:4px;
+}
+  </style>
+</head>
+<body>
+  <h1>Infinite Void</h1>
+  <h2>Kay Matthew</h2>
+  <h3>X-1</h3>
+  <h4>mengetahui fungsi dan mengganti ganti koding</h4>
+  <img src= "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/cd/13/7ecd13d6-f95c-301e-b946-09531eb2440c/artwork.jpg/1200x630bb.jpg">
+  <div id="list">Loading... </div>
+
+  <script>
+    async function loadFrameworks() {
+      var response = await fetch("https://pb-irc.artesparadox.net/api/collections/js_framework/records");
+      var data = await response.json();
+      var list = document.getElementById("list");
+
+      list.innerHTML = "";
+
+      data.items.forEach(function(fw) {
+        list.innerHTML += "<div class='card'>" +
+          "<img src='" + fw.logo + "' alt='" + fw.name + "'>" +
+          "<h2>" + fw.name + "</h2>" +
+          "<p>" + fw.description + "</p>" +
+          "<span class='badge'>Age: " + fw.age + "</span>" +
+          "<span class='badge'>Complexity: " + fw.complexity + "</span>" +
+          "</div>";
+      });
+    }
+
+    loadFrameworks();
+  </script>
+</body>
+</html>
